@@ -1,4 +1,4 @@
-# 🌸 SNH48 OSINT & Fan Hub Portal
+# 🌸 SNH48 OSINT & Fan Hub Portal - 48Portal
 
 ![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
 ![Architecture](https://img.shields.io/badge/architecture-Polyglot_Microservices-orange)
@@ -53,28 +53,37 @@ Hệ thống được thiết kế theo kiến trúc **Polyglot Persistence** (�
 ```bash
 git clone [https://github.com/your-username/snh48-osint-fanhub.git](https://github.com/your-username/snh48-osint-fanhub.git)
 cd snh48-osint-fanhub
-**Bước 2: Cấu hình biến môi trường
+```
+**Bước 2: Cấu hình biến môi trường**
 Copy file .env.example thành .env và điền các thông tin cần thiết:
+```
 cp .env.example .env
+```
 (Điền Token Pocket48, Supabase URL, Anon Key, Discord Bot Token, v.v...)
-Bước 3: Khởi động Database Supabase (Local)
+**Bước 3: Khởi động Database Supabase (Local)**
+```
 cd supabase
 supabase start
+```
 # Hệ thống sẽ tự động chạy các file SQL migration và seed dữ liệu mẫu
 cd ..
-Bước 4: Khởi động toàn bộ Backend, Crawler & MongoDB bằng Docker
+**Bước 4: Khởi động toàn bộ Backend, Crawler & MongoDB bằng Docker**
+```
 docker-compose up -d --build
-Bước 5: Khởi động Frontend React
-cd frontend
+```
+**Bước 5: Khởi động Frontend React
+cd frontend**
+```
 npm install
 npm run dev
+```
 ruy cập trang web tại: http://localhost:5173
-🛡 Bảo mật & Phân quyền (Security & Access Control)
+### 🛡 Bảo mật & Phân quyền (Security & Access Control)
 Dự án áp dụng mô hình bảo mật nghiêm ngặt:
 
-Xác thực: Tích hợp Supabase Auth (Google OAuth). Tự động tạo bản ghi tại public.profiles qua Database Trigger.
+### Xác thực: Tích hợp Supabase Auth (Google OAuth). Tự động tạo bản ghi tại public.profiles qua Database Trigger.
 
-RLS (Row Level Security): Mọi API truy vấn video bị ẩn hoặc dữ liệu Fan Analytics đều bị chặn ở tầng CSDL nếu cột is_vip của user là false. Admin (bạn) có quyền set VIP cho user thông qua Dashboard.
+### RLS (Row Level Security): Mọi API truy vấn video bị ẩn hoặc dữ liệu Fan Analytics đều bị chặn ở tầng CSDL nếu cột is_vip của user là false. Admin (bạn) có quyền set VIP cho user thông qua Dashboard.
 
-📝 Giấy phép (License)
+### 📝 Giấy phép (License)
 Dự án được phân phối dưới giấy phép MIT License. Các dữ liệu thu thập thuộc về nền tảng Pocket48 và Star48, chỉ sử dụng với mục đích nghiên cứu phi thương mại.

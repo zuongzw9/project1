@@ -1,25 +1,56 @@
+from contextlib import asynccontextmanager
+import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from app.core.config import settings
+from app.core.database import db_manager
+from app.api.api import api_router
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Startup: Connect to DBs
+    logger.info("Initializing application services...")
+    await db_manager.connect_mongo()
+    await db_manager.connect_redis()
+    db_manager.init_supabase()
+    yield
+    # Shutdown: Close connections
+    logger.info("Shutting down application services...")
+    await db_manager.close_mongo()
+    await db_manager.close_redis()
 
 app = FastAPI(
-    title="SNH48 OSINT & Fan Hub API",
-    version="1.0.0",
-    description="Backend API for SNH48 OSINT data analytics, live stream archival, and user services."
+    title=settings.PROJECT_NAME,
+    version=settings.VERSION,
+    description="SNH48 OSINT & Fan Hub Backend API - Polyglot Architecture",
+    lifespan=lifespan
 )
 
+# CORS Middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=settings.cors_origins_list or ["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
+# Mount API Routers
+app.include_router(api_router, prefix=settings.API_V1_STR)
+app.include_router(api_router)  # Also mount at root for /health convenience
+
 @app.get("/")
 def read_root():
-    return {"message": "SNH48 OSINT API is running", "version": "1.0.0"}
+    return {
+        "project": settings.PROJECT_NAME,
+        "version": settings.VERSION,
+        "docs_url": "/docs",
+        "health_check": "/health"
+    }
 
-@app.get("/health")
-def health_check():
-    return {"status": "ok"}
-
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
