@@ -152,8 +152,8 @@ Hệ thống được thiết kế theo kiến trúc **Polyglot Persistence** k�
 | :--- | :--- | :---: | :--- |
 | **Giai đoạn 1** | Khởi tạo Khung Thư mục, Cấu hình DB Supabase, Mongo, Redis | 🟢 Hoàn thành | Backend & Frontend setup hoàn tất, test pass |
 | **Giai đoạn 2** | Pocket48 Session, API Client & MongoDB Chat Ingestion | 🟢 Hoàn thành | SessionManager, PocketClient, ChatWorker & LiveDetector hoàn tất (7/7 test pass) |
-| **Giai đoạn 3** | Logic OSINT (Mention Radar, Footprint, CCV, Đùi gà) | 🟡 Tiếp theo | Viết trên FastAPI |
-| **Giai đoạn 4** | React Frontend, Google Auth, Danmaku Player & RLS VIP | ⚪ Chưa bắt đầu | Xây dựng UI & State |
-| **Giai đoạn 5** | FFmpeg Ripper, Auto-Triage 30m, AI Dịch & Discord Bot | ⚪ Chưa bắt đầu | Tác vụ nặng & Media |
+| **Giai đoạn 3** | Logic OSINT (Mention Radar, Footprint, CCV, Đùi gà) | 🟢 Hoàn thành | MentionRadar, FootprintService, CCV, GiftAnalytics, HealthContext & REST APIs (20/20 test pass) |
+| **Giai đoạn 4** | React Frontend, Google Auth, Danmaku Player & RLS VIP | 🟢 Hoàn thành | DanmakuPlayer (Toggle dịch VIP), Idol Wiki, Oshi Filter, FanAnalytics & Admin Vault (0 lỗi TS) |
+| **Giai đoạn 5** | FFmpeg Ripper, Auto-Triage 30m, AI Dịch & Discord Bot | 🟡 Tiếp theo | Tác vụ nặng & Media |
 | **Giai đoạn 6** | Deploy Vercel + Oracle Cloud VPS / Cloudflare Tunnels | ⚪ Chưa bắt đầu | Đưa lên Production |
 
