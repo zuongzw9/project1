@@ -151,8 +151,8 @@ Hệ thống được thiết kế theo kiến trúc **Polyglot Persistence** k�
 | Giai đoạn | Nội dung chính | Trạng thái | Ghi chú |
 | :--- | :--- | :---: | :--- |
 | **Giai đoạn 1** | Khởi tạo Khung Thư mục, Cấu hình DB Supabase, Mongo, Redis | 🟢 Hoàn thành | Backend & Frontend setup hoàn tất, test pass |
-| **Giai đoạn 2** | Pocket48 Session, API Client & MongoDB Chat Ingestion | 🟡 Tiếp theo | Cần token Pocket48 hoặc chạy mock stream |
-| **Giai đoạn 3** | Logic OSINT (Mention Radar, Footprint, CCV, Đùi gà) | ⚪ Chưa bắt đầu | Viết trên FastAPI |
+| **Giai đoạn 2** | Pocket48 Session, API Client & MongoDB Chat Ingestion | 🟢 Hoàn thành | SessionManager, PocketClient, ChatWorker & LiveDetector hoàn tất (7/7 test pass) |
+| **Giai đoạn 3** | Logic OSINT (Mention Radar, Footprint, CCV, Đùi gà) | 🟡 Tiếp theo | Viết trên FastAPI |
 | **Giai đoạn 4** | React Frontend, Google Auth, Danmaku Player & RLS VIP | ⚪ Chưa bắt đầu | Xây dựng UI & State |
 | **Giai đoạn 5** | FFmpeg Ripper, Auto-Triage 30m, AI Dịch & Discord Bot | ⚪ Chưa bắt đầu | Tác vụ nặng & Media |
 | **Giai đoạn 6** | Deploy Vercel + Oracle Cloud VPS / Cloudflare Tunnels | ⚪ Chưa bắt đầu | Đưa lên Production |

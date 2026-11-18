@@ -1,3 +1,11 @@
+import sys
+from pathlib import Path
+
+# Ensure backend_api is in sys.path when imported from root or other packages
+backend_dir = str(Path(__file__).resolve().parent)
+if backend_dir not in sys.path:
+    sys.path.insert(0, backend_dir)
+
 from contextlib import asynccontextmanager
 import logging
 from fastapi import FastAPI

@@ -1,5 +1,8 @@
 from fastapi.testclient import TestClient
-from main import app
+try:
+    from backend_api.main import app
+except ModuleNotFoundError:
+    from main import app
 
 client = TestClient(app)
 
