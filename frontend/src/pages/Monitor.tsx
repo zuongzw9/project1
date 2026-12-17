@@ -1,3 +1,4 @@
+import RoomFeed from './RoomFeed'
 import Yaya from './Yaya'
 import ManualLog from './ManualLog'
 import RoomReport from './RoomReport'
@@ -46,7 +47,8 @@ export default function Monitor() {
         {error && <p className="text-amber-300">{error}{!data?.blocked && '. Hệ thống sẽ tự thử lại.'}</p>}
         <p className="text-gray-400 text-sm flex flex-wrap gap-2"><Clock size={18}/> Cập nhật thành công · {date(data?.updated)} {error && ' · Lần kiểm tra gần nhất: ' + date(data?.attempt)}</p>
       </section>
-      <Yaya />
+      <RoomFeed />
+      <details><summary className="cursor-pointer text-gray-300 mb-3">Dữ liệu dự phòng · Yaya JSONL</summary><Yaya /></details>
       <ManualLog />
       <RoomReport />
       <div className="flex flex-wrap items-center justify-between gap-4">
