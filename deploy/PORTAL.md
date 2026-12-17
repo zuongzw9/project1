@@ -50,3 +50,11 @@ Nếu chỉ có ứng dụng trên điện thoại, mở Ghi nhận từ điện
 ## Tin nhắn Yaya
 
 Mở Kho tin nhắn Yaya và chọn một hoặc nhiều tệp JSONL phiên bản 1. Mỗi lần chọn tối đa 25 MB. Có thể chọn lại bản xuất mới để bổ sung tin theo cặp channelId và key. Nội dung không được gửi lên máy chủ. Tải lại trang sẽ xóa danh sách. LIVEPUSH là thông báo trong lịch sử. Phản hồi quà không cho biết giá trị giao dịch. Dùng bash deploy/yaya-offline.sh /tmp/Yaya-Reader.html để tạo bản đọc riêng sau khi cài các phụ thuộc frontend trên Linux.
+
+## Dữ liệu phòng độc lập
+
+API sự kiện riêng mặc định tắt. Tạo khóa mới bằng trình quản lý mật khẩu (ít nhất 32 ký tự ASCII ngẫu nhiên), lưu dưới tên PORTAL_EVENTS_KEY trong tệp cấu hình riêng có quyền 600 bên ngoài Git. Dùng --env-file trỏ đến tệp này thay cho /dev/null trong các lệnh Compose. Cấu hình LIVE_MONITOR=0 nếu không có quyền đọc danh sách live. Khi Pocket48 từ chối với HTTP 401 hoặc 403, lịch đọc dừng đến lần khởi động lại. Trạng thái container healthy không xác nhận Pocket48 hoạt động.
+
+Đọc docs/independent-portal.md để cấu hình bên gửi được cấp phép. Dùng đường hầm SSH đã hướng dẫn, mở mục Theo dõi phòng và nhập mã phòng, mã buổi cùng khóa riêng. Khóa này dành cho một quản trị viên duy nhất, có quyền đọc và ghi mọi phòng. Không chia sẻ khóa và không mở API sự kiện ra Internet. Không có dữ liệu tự động nếu chưa kết nối bên gửi. Nút Đóng phòng xóa báo cáo khỏi màn hình, dữ liệu trong volume MongoDB vẫn được giữ.
+
+Chạy python3 deploy/check_portal.py sau khi khởi động. Kiểm tra chỉ đọc, không gửi thông tin tài khoản.

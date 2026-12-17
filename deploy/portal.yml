@@ -24,6 +24,7 @@ services:
       redis:
         condition: service_started
     environment:
+      LIVE_MONITOR: ${LIVE_MONITOR:-1}
       MONGO_URI: mongodb://mongo:27017
       MONGO_DB_NAME: portal48
       PORTAL_EVENTS_KEY: ${PORTAL_EVENTS_KEY:-}
