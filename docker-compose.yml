@@ -1,10 +1,8 @@
-version: '3.8'
-
 services:
   mongodb:
     image: mongo:6.0
     container_name: snh48_mongodb
-    restart: always
+    restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:-admin}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:-password123}
@@ -14,45 +12,74 @@ services:
     volumes:
       - mongo_data:/data/db
       - ./docker/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   redis:
     image: redis:7-alpine
     container_name: snh48_redis
-    restart: always
+    restart: unless-stopped
     command: redis-server /usr/local/etc/redis/redis.conf
     volumes:
       - ./docker/redis.conf:/usr/local/etc/redis/redis.conf:ro
       - redis_data:/data
     ports:
       - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
 
   backend_api:
     build:
       context: ./backend_api
       dockerfile: Dockerfile
     container_name: snh48_backend_api
-    restart: always
+    restart: unless-stopped
     ports:
       - "8000:8000"
     env_file:
       - .env
+    volumes:
+      - ./storage:/app/storage
     depends_on:
-      - mongodb
-      - redis
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
 
   crawler_engine:
     build:
       context: ./crawler_engine
       dockerfile: Dockerfile
     container_name: snh48_crawler_engine
-    restart: always
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./storage:/app/storage
+    depends_on:
+      redis:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+
+  discord_bot:
+    build:
+      context: ./discord_bot
+      dockerfile: Dockerfile
+    container_name: snh48_discord_bot
+    restart: unless-stopped
     env_file:
       - .env
     depends_on:
-      - redis
-      - mongodb
+      redis:
+        condition: service_healthy
 
 volumes:
   mongo_data:
   redis_data:
-

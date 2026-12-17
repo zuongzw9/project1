@@ -155,5 +155,5 @@ Hệ thống được thiết kế theo kiến trúc **Polyglot Persistence** k�
 | **Giai đoạn 3** | Logic OSINT (Mention Radar, Footprint, CCV, Đùi gà) | 🟢 Hoàn thành | MentionRadar, FootprintService, CCV, GiftAnalytics, HealthContext & REST APIs (20/20 test pass) |
 | **Giai đoạn 4** | React Frontend, Google Auth, Danmaku Player & RLS VIP | 🟢 Hoàn thành | DanmakuPlayer (Toggle dịch VIP), Idol Wiki, Oshi Filter, FanAnalytics & Admin Vault (0 lỗi TS) |
 | **Giai đoạn 5** | FFmpeg Ripper, Auto-Triage 30m, AI Dịch & Discord Bot | 🟢 Hoàn thành | LiveRipper, AutoTriage, AITranslator, AutoHighlight & Discord Bot 24/7 (31/31 test pass) |
-| **Giai đoạn 6** | Deploy Vercel + Oracle Cloud VPS / Cloudflare Tunnels | 🟡 Tiếp theo | Đưa lên Production |
+| **Giai đoạn 6** | Deploy Vercel + Oracle Cloud VPS / Cloudflare Tunnels | 🟢 Hoàn thành | Docker Compose chuẩn hóa, Vercel SPA config, Oracle Setup script & CI/CD pipeline |
 
