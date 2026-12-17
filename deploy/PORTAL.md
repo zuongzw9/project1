@@ -58,3 +58,16 @@ API sự kiện riêng mặc định tắt. Tạo khóa mới bằng trình qu�
 Đọc docs/independent-portal.md để cấu hình bên gửi được cấp phép. Dùng đường hầm SSH đã hướng dẫn, mở mục Theo dõi phòng và nhập mã phòng, mã buổi cùng khóa riêng. Khóa này dành cho một quản trị viên duy nhất, có quyền đọc và ghi mọi phòng. Không chia sẻ khóa và không mở API sự kiện ra Internet. Không có dữ liệu tự động nếu chưa kết nối bên gửi. Nút Đóng phòng xóa báo cáo khỏi màn hình, dữ liệu trong volume MongoDB vẫn được giữ.
 
 Chạy python3 deploy/check_portal.py sau khi khởi động. Kiểm tra chỉ đọc, không gửi thông tin tài khoản.
+
+## Xem trước trên Codex Cloud
+
+Với Docker Compose từ 2.24.4, dùng thêm deploy/cloud.yml để phục vụ cổng 3000 trong Cloud có HTTP Preview riêng. Chỉ dùng tệp này trên Cloud vì nó mở cổng trên các giao diện mạng của máy. Trên VPS giữ cấu hình mặc định chỉ nghe tại loopback. Dùng URL mà Cloud cấp sau khi kiểm tra.
+
+```sh
+docker compose --env-file /dev/null -f deploy/portal.yml -f deploy/cloud.yml up -d --build --wait
+PORTAL_PORT=3000 python3 deploy/check_portal.py
+# Kiểm tra tùy chọn nếu đã có Playwright và Chromium
+PORTAL_PORT=3000 python3 deploy/check_tabs.py
+```
+
+Chọn Kho tin nhắn để đọc JSONL trong trình duyệt. Chọn một phòng để cập nhật số liệu của phòng đó, sau đó chọn thẻ thống kê để lọc. Thẻ phản hồi quà bao gồm phản hồi văn bản và âm thanh. Chuyển mục vẫn giữ dữ liệu. Đóng kho hoặc tải lại trang để xóa dữ liệu khỏi giao diện.

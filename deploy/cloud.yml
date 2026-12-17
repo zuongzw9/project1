@@ -1,5 +1,7 @@
 services:
   portal:
+    ports: !override
+      - "0.0.0.0:3000:8000"
     build:
       secrets: [trust]
     volumes:

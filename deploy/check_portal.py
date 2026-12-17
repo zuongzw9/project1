@@ -1,11 +1,12 @@
 """Read-only smoke check for the loopback VPS deployment."""
 import json
+import os
 from urllib.error import HTTPError
 from urllib.request import urlopen
 
 
 def read(path):
-    with urlopen("http://127.0.0.1:8080" + path, timeout=8) as response:
+    with urlopen("http://127.0.0.1:" + os.getenv("PORTAL_PORT", "8080") + path, timeout=8) as response:
         return response.read()
 
 

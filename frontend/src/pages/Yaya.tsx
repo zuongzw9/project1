@@ -66,8 +66,14 @@ export default function Yaya() {
   const counts = new Map<string,number>()
   for (const r of scoped) counts.set(r.kind,(counts.get(r.kind) ?? 0)+1)
   const term = query.trim().toLowerCase()
-  const visible = scoped.filter(r => (!kind || kind === r.kind) &&
+  const visible = scoped.filter(r => (!kind || kind === r.kind || (kind === 'giftReplies' && ['GIFTREPLY','AUDIO_GIFT_REPLY'].includes(r.kind))) &&
     (!term || [r.text,r.sender,r.quote].some(s => s.toLowerCase().includes(term))))
+  const groups = [
+    {label:'Tất cả bản ghi',value:scoped.length,filter:''},
+    {label:'Tin văn bản',value:counts.get('TEXT') ?? 0,filter:'TEXT'},
+    {label:'Thông báo live',value:counts.get('LIVEPUSH') ?? 0,filter:'LIVEPUSH'},
+    {label:'Phản hồi quà',value:(counts.get('GIFTREPLY') ?? 0)+(counts.get('AUDIO_GIFT_REPLY') ?? 0),filter:'giftReplies'}
+  ]
   return <section className="bg-gray-900 border border-gray-700 p-5 rounded-2xl space-y-4">
     <h2 className="text-xl font-bold">Kho tin nhắn Yaya</h2>
     <p className="text-sm text-gray-300">Chọn một hoặc nhiều tệp .jsonl (tối đa 25 MB mỗi lần). Chỉ đọc trên máy này. Tải lại trang sẽ xóa dữ liệu khỏi màn hình.</p>
@@ -79,6 +85,13 @@ export default function Yaya() {
     </div>
     <p role="status" className="text-sm text-indigo-200">{busy ? 'Đang đọc…' : status}</p>
     {!!rows.length && <>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {groups.map(g => <button key={g.label} aria-pressed={kind===g.filter} onClick={() => {setQuery('');setKind(g.filter);setLimit(50)}}
+          className={'border rounded-xl p-3 text-left bg-gray-950 '+(kind===g.filter?'border-pink-400':'border-gray-700')}>
+          <span className="text-gray-300 text-sm">{g.label}</span>
+          <strong className="block text-2xl mt-1">{g.value.toLocaleString('vi-VN')}</strong>
+        </button>)}
+      </div>
       <div className="grid gap-2 sm:grid-cols-3">
         <select aria-label="Phòng Yaya" className={field} value={room} onChange={e => {setRoom(e.target.value);setKind('');setLimit(50)}}>
           <option value="">Tất cả phòng ({rooms.size})</option>
@@ -86,6 +99,7 @@ export default function Yaya() {
         </select>
         <select aria-label="Loại tin" className={field} value={kind} onChange={e => {setKind(e.target.value);setLimit(50)}}>
           <option value="">Tất cả loại ({scoped.length})</option>
+          <option value="giftReplies">Mọi phản hồi quà ({groups[3].value})</option>
           {[...counts].map(([k,n]) => <option key={k} value={k}>{Object.prototype.hasOwnProperty.call(labels,k) ? labels[k] : k} ({n})</option>)}
         </select>
         <input className={field} type="search" aria-label="Tìm tin" placeholder="Tên hoặc nội dung" value={query} onChange={e => {setQuery(e.target.value);setLimit(50)}}/>
