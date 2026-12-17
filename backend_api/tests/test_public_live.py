@@ -84,3 +84,20 @@ def test_optional_delivery(monkeypatch):
     assert client.post.await_count == 2
     assert client.post.await_args.kwargs["json"]["allowed_mentions"] == {"parse": []}
     supabase.table.return_value.upsert.return_value.execute.assert_called_once()
+
+
+@pytest.mark.parametrize("code", [401, 403])
+def test_denial_pauses_source(code):
+    import asyncio
+    from unittest.mock import AsyncMock
+    import httpx
+    from app.services.public_live import refresh
+
+    db = AsyncMock()
+    client = AsyncMock()
+    client.post.return_value = httpx.Response(code)
+    assert asyncio.run(refresh(client, db)) is None
+    changes = db.monitor.update_one.await_args.args[1]["$set"]
+    assert changes["blocked"] and "items" not in changes
+    client.post.assert_awaited_once()
+    assert client.post.await_args.kwargs == {"json": {"next": 0, "groupId": 0, "record": False}}

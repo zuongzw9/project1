@@ -9,7 +9,7 @@ from fastapi import HTTPException
 
 from app.core.database import db_manager
 
-SOURCE = "https://pocketapi.48.cn/live/api/v1/live/getOpenLiveList"
+SOURCE = "https://pocketapi.48.cn/live/api/v1/live/getLiveList"
 log = logging.getLogger(__name__)
 
 
@@ -37,7 +37,13 @@ def normalize(body):
 async def refresh(client, db):
     now = int(time.time())
     try:
-        response = await client.post(SOURCE, json={"groupId": 0, "record": "false"})
+        response = await client.post(SOURCE, json={"next": 0, "groupId": 0, "record": False})
+        if response.status_code in (401, 403):
+            await db.monitor.update_one({"_id": "live"}, {"$set": {
+                "attempt": now, "blocked": True,
+                "error": f"Nguồn từ chối truy cập (HTTP {response.status_code}). Đã tạm dừng"
+            }}, upsert=True)
+            return None
         response.raise_for_status()
         items = normalize(response.json())
     except (httpx.HTTPError, ValueError, TypeError, KeyError, AttributeError) as exc:
@@ -47,7 +53,7 @@ async def refresh(client, db):
         elif isinstance(exc, httpx.HTTPStatusError):
             error += f" (HTTP {exc.response.status_code})"
         await db.monitor.update_one({"_id": "live"}, {"$set": {
-            "attempt": now, "error": error}}, upsert=True)
+            "attempt": now, "blocked": False, "error": error}}, upsert=True)
         return False
 
     previous = await db.monitor.find_one({"_id": "live"})
@@ -88,6 +94,8 @@ async def monitor():
             except Exception as exc:
                 log.warning("Live update failed: %s", type(exc).__name__)
                 success = False
+            if success is None:
+                return
             delay = 30 if success else min(delay * 2, 300)
             await asyncio.sleep(delay)
 
@@ -99,5 +107,6 @@ async def live_status():
     state = await db.monitor.find_one({"_id": "live"}, {"_id": 0}) or {}
     if time.time() - state.get("attempt", 0) > 120 and not state.get("error"):
         state["error"] = "Chưa nhận được cập nhật từ bộ thu thập"
+    state["checked"] = int(time.time())
     state["history"] = await db.broadcasts.find({}, {"_id": 0}).sort("last", -1).to_list(50)
     return state

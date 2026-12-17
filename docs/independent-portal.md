@@ -14,3 +14,7 @@
 Mã mới tự viết. Không đưa mã GPL của Yaya, tệp người dùng hoặc phiên đăng nhập vào bản phát hành. Không chạy CLI đăng nhập cũ của crawler trong cấu hình portal. Giữ dữ liệu riêng tư ngoài API công khai. Một tiến trình FastAPI chạy lịch cập nhật, MongoDB lưu dữ liệu, React hiển thị kết quả. Discord và Supabase là tùy chọn.
 
 Các mốc kiểm tra gồm kiểm thử Python với MongoDB, dựng giao diện qua Docker, xác nhận giao diện đọc được hai tệp mẫu cục bộ và kiểm tra trạng thái nguồn riêng với trạng thái máy chủ.
+
+## Kiểm tra nguồn danh sách live
+
+Cả đường dẫn getOpenLiveList cũ và getLiveList mà Yaya 3.8 dùng đều trả HTTP 403 cho yêu cầu không đăng nhập từ Cloud. Chưa xác định nguyên nhân. Phiên bản mới thử getLiveList một lần khi khởi động. Nếu nhận HTTP 401 hoặc 403, bộ đọc giữ kết quả cũ, đánh dấu blocked và dừng đến khi khởi động lại sau khi giải quyết quyền truy cập. Không lấy thông tin đăng nhập từ Yaya.

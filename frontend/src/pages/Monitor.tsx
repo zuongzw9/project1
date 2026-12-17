@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import { Radio, Clock, Search } from 'lucide-react'
 
 type Live = { id: string; name: string; title: string; last?: number }
-type Snapshot = { updated?: number; attempt?: number; error?: string; items?: Live[]; history: Live[] }
+type Snapshot = { blocked?: boolean; updated?: number; attempt?: number; error?: string; items?: Live[]; history: Live[] }
 const date = (t?: number) => t ? new Date(t * 1000).toLocaleString('vi-VN') : 'Chưa có'
 
 export default function Monitor() {
@@ -43,7 +43,7 @@ export default function Monitor() {
       <section className="rounded-3xl bg-gradient-to-br from-indigo-950 via-gray-900 to-gray-900 border border-gray-800 p-7 space-y-4">
         <div className="flex items-center gap-3 text-pink-300"><Radio/> Pocket48 · Livestream công khai</div>
         <h1 className="text-3xl font-bold" aria-live="polite">{error ? 'Chưa xác nhận được trạng thái live' : data?.updated ? (data.items?.length ?? 0) + ' buổi đang phát' : 'Đang kết nối…'}</h1>
-        {error && <p className="text-amber-300">{error}. Hệ thống sẽ tự thử lại.</p>}
+        {error && <p className="text-amber-300">{error}{!data?.blocked && '. Hệ thống sẽ tự thử lại.'}</p>}
         <p className="text-gray-400 text-sm flex flex-wrap gap-2"><Clock size={18}/> Cập nhật thành công · {date(data?.updated)} {error && ' · Lần kiểm tra gần nhất: ' + date(data?.attempt)}</p>
       </section>
       <Yaya />
