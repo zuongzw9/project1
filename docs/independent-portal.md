@@ -18,3 +18,18 @@ Các mốc kiểm tra gồm kiểm thử Python với MongoDB, dựng giao diệ
 ## Kiểm tra nguồn danh sách live
 
 Cả đường dẫn getOpenLiveList cũ và getLiveList mà Yaya 3.8 dùng đều trả HTTP 403 cho yêu cầu không đăng nhập từ Cloud. Chưa xác định nguyên nhân. Phiên bản mới thử getLiveList một lần khi khởi động. Nếu nhận HTTP 401 hoặc 403, bộ đọc giữ kết quả cũ, đánh dấu blocked và dừng đến khi khởi động lại sau khi giải quyết quyền truy cập. Không lấy thông tin đăng nhập từ Yaya.
+
+## API riêng cho một chủ sở hữu
+
+Bật bằng PORTAL_EVENTS_KEY ngẫu nhiên từ 32 ký tự trong môi trường máy chủ. Cả hai phương thức yêu cầu Authorization dạng Bearer chứa khóa này. Dùng HTTPS hoặc đường hầm SSH. Khóa cho phép đọc và ghi tất cả các phòng. Không dùng cho nhiều khách hàng. Không dùng mật khẩu hoặc token Pocket48.
+
+Nguồn được cấp phép gửi POST /api/v1/events với một mảng 1–250 sự kiện, timestamp là mili giây Unix. Ví dụ hợp đồng dữ liệu
+
+```json
+[{"room":"r1","live":"l1","kind":"chat","event":"m1","timestamp":1700000000000,"text":"Xin chào"},
+ {"room":"r1","live":"l1","kind":"ccv","event":"c1","timestamp":1700000000000,"count":12}]
+```
+
+Các mã dùng chữ, số, gạch ngang, gạch dưới hoặc dấu chấm. Giữ nguyên mã sự kiện khi gửi lại. Khóa chống trùng gồm phòng, buổi, loại và mã sự kiện. chat, reply, live_notice yêu cầu text. gift cần tên quà trong text và số lượng mới trong count. ccv và views dùng count cho số đang xem và tổng lượt xem đo tại thời điểm đó.
+
+GET /api/v1/events?room=r1&live=l1&limit=50 trả các mục mới nhất và thống kê toàn buổi. Nguồn phải được chủ hệ thống kết nối riêng. Tệp JSONL mở tại trình duyệt không tự gửi lên đây.

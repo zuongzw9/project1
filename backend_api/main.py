@@ -15,6 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.core.database import db_manager
 from app.api.api import api_router
+from app.api.endpoints.events import router as events_router
 from app.services.public_live import live_status, monitor
 
 logging.basicConfig(level=logging.INFO)
@@ -56,6 +57,7 @@ app.add_middleware(
 )
 
 app.get("/api/v1/live")(live_status)
+app.include_router(events_router)
 
 # Mount API Routers
 app.include_router(api_router, prefix=settings.API_V1_STR)
