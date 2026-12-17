@@ -1,0 +1,11 @@
+**
+!frontend/package*.json
+!frontend/index.html
+!frontend/*.config.*
+!frontend/tsconfig*.json
+!frontend/src/**
+!backend_api/requirements.txt
+!backend_api/main.py
+!backend_api/app/**
+**/__pycache__
+**/.env*

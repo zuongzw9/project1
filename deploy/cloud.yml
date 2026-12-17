@@ -1,0 +1,11 @@
+services:
+  portal:
+    build:
+      secrets: [trust]
+    volumes:
+      - /etc/ssl/certs/ca-certificates.crt:/etc/cloud-ca.pem:ro
+    environment:
+      SSL_CERT_FILE: /etc/cloud-ca.pem
+secrets:
+  trust:
+    file: /etc/ssl/certs/ca-certificates.crt

@@ -1,0 +1,43 @@
+name: portal48
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+  portal:
+    build:
+      context: ..
+      dockerfile: deploy/portal.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      MONGO_DB_NAME: portal48
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ""
+      LIVE_DISCORD_WEBHOOK: ${LIVE_DISCORD_WEBHOOK:-}
+      LIVE_SUPABASE_SYNC: ${LIVE_SUPABASE_SYNC:-0}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}
+    ports:
+      - "127.0.0.1:8080:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/live', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  data:
